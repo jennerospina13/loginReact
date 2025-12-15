@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -18,14 +18,25 @@ function App() {
   }
 
   
-  function ingresar() {
-    if (usuario == "admin" && clave == "admin") {
-      alert("Ingresaste Correctamente")
+  async function ingresar() {
+    const peticion = await fetch('http://localhost:3000/login?usuario=' +usuario+ '&clave=' + clave,{credentials:'include'})
+    if (peticion.ok){
       setLogueado(true)
-    } else {
-      alert("Usuario o clave incorrecto")
+    }else{
+      alert("Usuario o Clave incorrecto")
     }
   }
+
+  async function validar(){
+    const peticion = await fetch('http://localhost:3000/validar', {credentials:'include'})
+    if (peticion.ok){
+      setLogueado(true)
+    }
+  }
+
+  useEffect(()=>{
+    validar()
+  }, [])
 
   if (logueado){
     return <Conversor/>
